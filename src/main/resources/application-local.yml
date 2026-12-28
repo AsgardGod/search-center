@@ -1,0 +1,4 @@
+logging:
+  level:
+    com.searchcenter: DEBUG
+    com.alibaba.druid: INFO

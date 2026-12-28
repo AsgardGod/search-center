@@ -1,0 +1,75 @@
+spring:
+  application:
+    name: search-center
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/search_center?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:admin123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 3000
+      validation-query: SELECT 1
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      filters: stat
+      stat-view-servlet:
+        enabled: false
+      web-stat-filter:
+        enabled: false
+      filter:
+        stat:
+          enabled: true
+          log-slow-sql: true
+          slow-sql-millis: 1000
+  elasticsearch:
+    uris: ${ES_URIS:https://127.0.0.1:9200}
+    username: ${ES_USERNAME:elastic}
+    # 本地es密码
+    #password: ${ES_PASSWORD:8HbT+8_Oinjhy0bfmqd0}
+    # docker容器的密码
+    password: ${ES_PASSWORD:nNq97avgVP+3kPBqMnSW}
+  flyway:
+    enabled: true
+  threads:
+    virtual:
+      enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    enabled: true
+
+search-center:
+  maintenance-lock-name: search_index_maintenance
+  index:
+    alias-name: search_documents
+    shards: 1
+    replicas: 0
+    aggregation-size: 20
+  sync:
+    enabled: true
+    fixed-delay-ms: 5000
+    batch-size: 500
+    overlap-seconds: 5
+    lock-lease-seconds: 60
+  reindex:
+    batch-size: 500
+    delete-old-index: true
+    lock-lease-seconds: 60

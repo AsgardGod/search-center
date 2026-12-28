@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+    <suppress>
+        <notes><![CDATA[
+        CVE-2026-54285 is a vulnerability in the OpenTelemetry JavaScript client
+        (@opentelemetry/core before 2.8.0 on Node.js, GHSA-8988-4f7v-96qf).
+        Java artifacts under io.opentelemetry are not affected; this is a false
+        positive caused by CPE matching ignoring the Node.js ecosystem attribute.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/io\.opentelemetry/.*$</packageUrl>
+        <cve>CVE-2026-54285</cve>
+    </suppress>
+</suppressions>
